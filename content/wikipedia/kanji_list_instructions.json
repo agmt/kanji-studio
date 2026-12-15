@@ -1,0 +1,649 @@
+{
+  "ar": [
+    {
+      "title": "قائمة حروف كانجي الاستخدام الشائع",
+      "revision": 77622821,
+      "character": "الشكل الجديد",
+      "meaning": "المعنى"
+    }
+  ],
+  "ca": [
+    {
+      "title": "Kyōiku kanji",
+      "revision": 37858658,
+      "character": "Kanji",
+      "meaning": "Significat"
+    }
+  ],
+  "de": [
+    {
+      "title": "Kyōiku-Kanji",
+      "revision": 270415391,
+      "character": "Kanji",
+      "meaning": "Bedeutung"
+    }
+  ],
+  "en": [
+    {
+      "title": "List of jōyō kanji",
+      "revision": 1382049533,
+      "character": "New",
+      "meaning": "English meaning"
+    }
+  ],
+  "es": [
+    {
+      "title": "Jōyō kanji",
+      "revision": 172218893,
+      "character": "Shin.",
+      "meaning": "español"
+    },
+    {
+      "title": "Kyōiku kanji",
+      "revision": 174999531,
+      "character": "Kanji",
+      "meaning": "Significado"
+    }
+  ],
+  "fr": [
+    {
+      "title": "花",
+      "revision": 231288598,
+      "kanji": "花"
+    },
+    {
+      "title": "風",
+      "revision": 199463706,
+      "kanji": "風"
+    },
+    {
+      "title": "一 (kanji)",
+      "revision": 235762617,
+      "kanji": "一"
+    },
+    {
+      "title": "乙",
+      "revision": 226977518,
+      "kanji": "乙"
+    },
+    {
+      "title": "七",
+      "revision": 231465852,
+      "kanji": "七"
+    },
+    {
+      "title": "三",
+      "revision": 236316761,
+      "kanji": "三"
+    },
+    {
+      "title": "月",
+      "revision": 181510327,
+      "kanji": "月"
+    },
+    {
+      "title": "四",
+      "revision": 235870867,
+      "kanji": "四"
+    },
+    {
+      "title": "八",
+      "revision": 198720212,
+      "kanji": "八"
+    },
+    {
+      "title": "下",
+      "revision": 226579013,
+      "kanji": "下"
+    },
+    {
+      "title": "気",
+      "revision": 241353495,
+      "kanji": "気"
+    },
+    {
+      "title": "Radical 46",
+      "revision": 236401004,
+      "kanji": "山"
+    },
+    {
+      "title": "Radical 47",
+      "revision": 183369952,
+      "kanji": "川"
+    },
+    {
+      "title": "本",
+      "revision": 230576802,
+      "kanji": "本"
+    },
+    {
+      "title": "男",
+      "revision": 175486170,
+      "kanji": "男"
+    },
+    {
+      "title": "日",
+      "revision": 240560304,
+      "kanji": "日"
+    },
+    {
+      "title": "空",
+      "revision": 233401555,
+      "kanji": "空"
+    },
+    {
+      "title": "Radical 128",
+      "revision": 230319218,
+      "kanji": "耳"
+    },
+    {
+      "title": "猫",
+      "revision": 226579437,
+      "kanji": "猫"
+    },
+    {
+      "title": "黒",
+      "revision": 231104184,
+      "kanji": "黒"
+    },
+    {
+      "title": "円",
+      "revision": 175485494,
+      "kanji": "円"
+    },
+    {
+      "title": "Radical 24",
+      "revision": 229654566,
+      "kanji": "十"
+    },
+    {
+      "title": "語",
+      "revision": 230672678,
+      "kanji": "語"
+    },
+    {
+      "title": "水",
+      "revision": 230979268,
+      "kanji": "水"
+    },
+    {
+      "title": "五",
+      "revision": 235878601,
+      "kanji": "五"
+    },
+    {
+      "title": "六",
+      "revision": 235885070,
+      "kanji": "六"
+    },
+    {
+      "title": "九",
+      "revision": 226579771,
+      "kanji": "九"
+    },
+    {
+      "title": "千",
+      "revision": 236804420,
+      "kanji": "千"
+    },
+    {
+      "title": "万",
+      "revision": 226579856,
+      "kanji": "万"
+    },
+    {
+      "title": "人",
+      "revision": 229529717,
+      "kanji": "人"
+    },
+    {
+      "title": "休",
+      "revision": 175141773,
+      "kanji": "休"
+    },
+    {
+      "title": "先",
+      "revision": 232153505,
+      "kanji": "先"
+    },
+    {
+      "title": "入",
+      "revision": 175175310,
+      "kanji": "入"
+    },
+    {
+      "title": "出",
+      "revision": 175175587,
+      "kanji": "出"
+    },
+    {
+      "title": "Radical 30",
+      "revision": 226792523,
+      "kanji": "口"
+    },
+    {
+      "title": "右",
+      "revision": 175176175,
+      "kanji": "右"
+    },
+    {
+      "title": "名",
+      "revision": 231425218,
+      "kanji": "名"
+    },
+    {
+      "title": "土",
+      "revision": 226580751,
+      "kanji": "土"
+    },
+    {
+      "title": "夕",
+      "revision": 175025153,
+      "kanji": "夕"
+    },
+    {
+      "title": "悪",
+      "revision": 238448849,
+      "kanji": "悪"
+    },
+    {
+      "title": "永",
+      "revision": 226564850,
+      "kanji": "永"
+    },
+    {
+      "title": "左",
+      "revision": 207514292,
+      "kanji": "左"
+    },
+    {
+      "title": "Radical 102",
+      "revision": 226792495,
+      "kanji": "田"
+    },
+    {
+      "title": "木",
+      "revision": 236668655,
+      "kanji": "木"
+    },
+    {
+      "title": "Radical 109",
+      "revision": 226792460,
+      "kanji": "目"
+    },
+    {
+      "title": "火",
+      "revision": 226980315,
+      "kanji": "火"
+    },
+    {
+      "title": "年",
+      "revision": 226728425,
+      "kanji": "年"
+    },
+    {
+      "title": "女",
+      "revision": 226580724,
+      "kanji": "女"
+    },
+    {
+      "title": "手",
+      "revision": 226728486,
+      "kanji": "手"
+    },
+    {
+      "title": "森",
+      "revision": 226977496,
+      "kanji": "森"
+    },
+    {
+      "title": "校",
+      "revision": 226977539,
+      "kanji": "校"
+    },
+    {
+      "title": "足",
+      "revision": 226728553,
+      "kanji": "足"
+    },
+    {
+      "title": "赤",
+      "revision": 226980233,
+      "kanji": "赤"
+    },
+    {
+      "title": "青",
+      "revision": 229913289,
+      "kanji": "青"
+    },
+    {
+      "title": "立",
+      "revision": 226902693,
+      "kanji": "立"
+    },
+    {
+      "title": "雨",
+      "revision": 234894591,
+      "kanji": "雨"
+    },
+    {
+      "title": "中",
+      "revision": 228622096,
+      "kanji": "中"
+    },
+    {
+      "title": "Radical 42",
+      "revision": 183369832,
+      "kanji": "小"
+    },
+    {
+      "title": "Radical 39",
+      "revision": 210255522,
+      "kanji": "子"
+    },
+    {
+      "title": "故",
+      "revision": 175308459,
+      "kanji": "故"
+    },
+    {
+      "title": "固",
+      "revision": 226979569,
+      "kanji": "固"
+    },
+    {
+      "title": "個",
+      "revision": 226979790,
+      "kanji": "個"
+    },
+    {
+      "title": "粉",
+      "revision": 175486300,
+      "kanji": "粉"
+    },
+    {
+      "title": "呼",
+      "revision": 216868803,
+      "kanji": "呼"
+    },
+    {
+      "title": "字",
+      "revision": 226728879,
+      "kanji": "字"
+    },
+    {
+      "title": "百",
+      "revision": 241339067,
+      "kanji": "百"
+    },
+    {
+      "title": "沙",
+      "revision": 226911957,
+      "kanji": "沙"
+    },
+    {
+      "title": "海",
+      "revision": 226729046,
+      "kanji": "海"
+    },
+    {
+      "title": "上",
+      "revision": 226729094,
+      "kanji": "上"
+    },
+    {
+      "title": "学",
+      "revision": 190891998,
+      "kanji": "学"
+    },
+    {
+      "title": "雪",
+      "revision": 226939999,
+      "kanji": "雪"
+    },
+    {
+      "title": "不",
+      "revision": 231778552,
+      "kanji": "不"
+    },
+    {
+      "title": "二",
+      "revision": 235795066,
+      "kanji": "二"
+    },
+    {
+      "title": "天",
+      "revision": 226729273,
+      "kanji": "天"
+    },
+    {
+      "title": "北",
+      "revision": 226939953,
+      "kanji": "北"
+    },
+    {
+      "title": "法",
+      "revision": 231332722,
+      "kanji": "法"
+    },
+    {
+      "title": "文",
+      "revision": 226729332,
+      "kanji": "文"
+    },
+    {
+      "title": "大",
+      "revision": 175598214,
+      "kanji": "大"
+    },
+    {
+      "title": "白",
+      "revision": 234819858,
+      "kanji": "白"
+    },
+    {
+      "title": "早",
+      "revision": 226729940,
+      "kanji": "早"
+    },
+    {
+      "title": "Radical 100",
+      "revision": 184728799,
+      "kanji": "生"
+    },
+    {
+      "title": "草",
+      "revision": 226977148,
+      "kanji": "草"
+    },
+    {
+      "title": "虫",
+      "revision": 226938120,
+      "kanji": "虫"
+    },
+    {
+      "title": "犬",
+      "revision": 226977693,
+      "kanji": "犬"
+    },
+    {
+      "title": "見",
+      "revision": 226977471,
+      "kanji": "見"
+    },
+    {
+      "title": "町",
+      "revision": 226938065,
+      "kanji": "町"
+    },
+    {
+      "title": "Radical 96",
+      "revision": 226792588,
+      "kanji": "玉"
+    },
+    {
+      "title": "王",
+      "revision": 226979625,
+      "kanji": "王"
+    },
+    {
+      "title": "石",
+      "revision": 226729983,
+      "kanji": "石"
+    },
+    {
+      "title": "Radical 118",
+      "revision": 226730074,
+      "kanji": "竹"
+    },
+    {
+      "title": "貝",
+      "revision": 226730111,
+      "kanji": "貝"
+    },
+    {
+      "title": "車",
+      "revision": 226730197,
+      "kanji": "車"
+    },
+    {
+      "title": "金",
+      "revision": 226730248,
+      "kanji": "金"
+    },
+    {
+      "title": "柔",
+      "revision": 226937447,
+      "kanji": "柔"
+    },
+    {
+      "title": "音",
+      "revision": 226730618,
+      "kanji": "音"
+    },
+    {
+      "title": "村",
+      "revision": 226564792,
+      "kanji": "村"
+    },
+    {
+      "title": "冥",
+      "revision": 226911520,
+      "kanji": "冥"
+    },
+    {
+      "title": "馬",
+      "revision": 227100616,
+      "kanji": "馬"
+    },
+    {
+      "title": "災",
+      "revision": 226903500,
+      "kanji": "災"
+    },
+    {
+      "title": "厄",
+      "revision": 226559107,
+      "kanji": "厄"
+    },
+    {
+      "title": "波",
+      "revision": 226911576,
+      "kanji": "波"
+    }
+  ],
+  "gl": [
+    {
+      "title": "Kyōiku kanji",
+      "revision": 7049109,
+      "character": "Kanji",
+      "meaning": "Significado"
+    }
+  ],
+  "hu": [
+    {
+      "title": "Kjóiku kandzsi",
+      "revision": 29305333,
+      "character": "Jel",
+      "meaning": "Jelentés"
+    }
+  ],
+  "id": [
+    {
+      "title": "Kyouiku kanji",
+      "revision": 29129577,
+      "character": "Kanji",
+      "meaning": "Arti|Meaning"
+    }
+  ],
+  "it": [
+    {
+      "title": "Gakunenbetsu kanji haitōhyō",
+      "revision": 130415579,
+      "character": "Kanji",
+      "meaning": "Significato"
+    }
+  ],
+  "mk": [
+    {
+      "title": "Кјоику канџи",
+      "revision": 4936356,
+      "character": "канџа",
+      "meaning": "значење"
+    }
+  ],
+  "ms": [
+    {
+      "title": "Kanji kyōiku",
+      "revision": 6703865,
+      "character": "Kanji",
+      "meaning": "Erti"
+    }
+  ],
+  "pt": [
+    {
+      "title": "Jōyō kanji",
+      "revision": 71026640,
+      "character": "Kanji",
+      "meaning": "Português"
+    }
+  ],
+  "ru": [
+    {
+      "title": "Список дзёё-кандзи",
+      "revision": 146862404,
+      "character": "Новые",
+      "meaning": "Перевод"
+    }
+  ],
+  "th": [
+    {
+      "title": "รายชื่อโจโยกันจิ",
+      "revision": 11801710,
+      "character": "จีนตัวย่อ",
+      "meaning": "ความหมาย"
+    },
+    {
+      "title": "เคียวอิกูกันจิ",
+      "revision": 13261993,
+      "character": "คันจิ",
+      "meaning": "ความหมาย"
+    }
+  ],
+  "tt": [
+    {
+      "title": "Дзеё кандзи исемлеге",
+      "revision": 3441559,
+      "character": "Яңалары",
+      "meaning": "Тәрҗемәсе"
+    }
+  ],
+  "uk": [
+    {
+      "title": "Список дзьойо кандзі",
+      "revision": 46404450,
+      "character": "Нові",
+      "meaning": "Значення українською"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "kanji-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "tsx tools/build-data.ts",
+    "prepare:app": "npm run build:data && tsx tools/prepare-assets.ts",
+    "dev": "npm run prepare:app && vite",
+    "build": "npm run prepare:app && npm run build:web",
+    "test": "tsc --noEmit && tsc -p tsconfig.tools.json && npm run test:tools && npm run check:markdown",
+    "test:tools": "tsx --test tools/*.test.ts",
+    "format:markdown": "tsx tools/format-markdown-lines.ts",
+    "check:markdown": "tsx tools/format-markdown-lines.ts --check",
+    "deadcode": "knip --no-exit-code",
+    "duplicates": "jscpd --fail-on-empty && jscpd --config .jscpd.markup.json --fail-on-empty",
+    "react-doctor": "npx -y --min-release-age=7 react-doctor@latest --no-telemetry --no-supply-chain --project . --blocking none --verbose .",
+    "test:e2e": "playwright test",
+    "test:e2e:image": "docker run --rm --ipc=host --user \"$(id -u):$(id -g)\" -e HOME=/tmp -e KANJI_TEST_BUILT_SITE=1 -v \"$PWD\":\"$PWD\" -w \"$PWD\" \"mcr.microsoft.com/playwright:v$(node -p \"require('@playwright/test/package.json').version\")-resolute\" npx playwright test",
+    "preview": "vite preview",
+    "build:web": "tsc --noEmit && vite build",
+    "update:dictionaries": "tsx tools/update-dictionaries.ts",
+    "check:sources": "tsx tools/check-sources.ts"
+  },
+  "dependencies": {
+    "idb": "^8.0.4",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "csv-parse": "7.0.3",
+    "csv-stringify": "6.9.0",
+    "domhandler": "6.0.1",
+    "fflate": "0.8.4",
+    "htmlparser2": "12.0.0",
+    "jscpd": "5.4.3",
+    "knip": "6.56.0",
+    "tsx": "4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

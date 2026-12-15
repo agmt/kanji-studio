@@ -1,0 +1,112 @@
+{
+  "de": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/dewiktionary/Japanisch/kaikki.org-dictionary-Japanisch.jsonl.gz",
+        "sha256": "ce109a1677aada76240f218b68b387649c88f032b5dc6c8c924016c06bd5889b"
+      }
+    ]
+  },
+  "es": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz",
+        "sha256": "20e0c8edad9fd882b4dd7d553db74fe12cdb7eadb9b4efe21acdd4b7ed360f61"
+      }
+    ]
+  },
+  "fr": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/frwiktionary/Japonais/kaikki.org-dictionary-Japonais.jsonl.gz",
+        "sha256": "2bcae16efdb564c4c6767ad478eb4e0b3e2733c7728cc31ebd8d62a1b9a9705e"
+      }
+    ]
+  },
+  "id": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/idwiktionary/raw-wiktextract-data.jsonl.gz",
+        "sha256": "b50e633fbb4d1f5d511e75fd3cfd4dc554d6ea3d3e088c975ee20af4a86b9c6a"
+      }
+    ]
+  },
+  "it": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/itwiktionary/Giapponese/kaikki.org-dictionary-Giapponese.jsonl.gz",
+        "sha256": "679754cd1f27f3bff00fd524a68fd5668b2d2783b7b929b5960f14be97cdf170"
+      }
+    ]
+  },
+  "ja": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/jawiktionary/%E6%97%A5%E6%9C%AC%E8%AA%9E/kaikki.org-dictionary-%E6%97%A5%E6%9C%AC%E8%AA%9E.jsonl.gz",
+        "sha256": "02cbc5bbf152601cb9be720a8e271dd8da5bf4b67fd93e87c761e83ad12a505a"
+      }
+    ]
+  },
+  "ms": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/mswiktionary/Bahasa%20Jepun/kaikki.org-dictionary-BahasaJepun.jsonl.gz",
+        "sha256": "3269b4f7332bd3f67b1afdeddecea533adc978bfd473864caab68cb21b1207a4"
+      },
+      {
+        "url": "https://kaikki.org/mswiktionary/All%20languages%20combined/meaning/%E6%8E%9B/%E6%8E%9B%E3%81%91/%E6%8E%9B%E3%81%91%E6%99%82%E8%A8%88.jsonl",
+        "sha256": "3e3cf3b388064c4b7dacf5683ca82339c13bf12447555187690fb38f74a1c601"
+      },
+      {
+        "url": "https://kaikki.org/mswiktionary/All%20languages%20combined/meaning/%E4%B8%99/%E4%B8%99/%E4%B8%99.jsonl",
+        "sha256": "581c59cd4af756845c95ab2fe61af0833b3154edf963d4a55c49469c71949f91"
+      }
+    ]
+  },
+  "pt": {
+    "dump": "2026-12-01",
+    "files": [
+      {
+        "url": "https://kaikki.org/ptwiktionary/Japon%C3%AAs/kaikki.org-dictionary-Japon%C3%AAs.jsonl.gz",
+        "sha256": "61d041f2cd609c221001ffaf522b69e89862cd6f28bcd95ab6264c3f57cd8bcb"
+      }
+    ]
+  },
+  "ru": {
+    "dump": "2026-12-02",
+    "files": [
+      {
+        "url": "https://kaikki.org/ruwiktionary/%D0%AF%D0%BF%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B9/kaikki.org-dictionary-%D0%AF%D0%BF%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B9.jsonl.gz",
+        "sha256": "82522a93ddc357d8c236d8b41fee3f77e6e1b45baa5fef0e20163d6b77aadb68"
+      }
+    ]
+  },
+  "th": {
+    "dump": "2026-12-02",
+    "files": [
+      {
+        "url": "https://kaikki.org/thwiktionary/%E0%B8%8D%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%99/kaikki.org-dictionary-%E0%B8%8D%E0%B8%9B%E0%B8%99.jsonl.gz",
+        "sha256": "873612468462237394294abed6bc5bea8b66708b99baf46f026e49ed2426b363"
+      },
+      {
+        "url": "https://kaikki.org/thwiktionary/All%20languages%20combined/meaning/%E7%9F%A5/%E7%9F%A5%E6%81%B5/%E7%9F%A5%E6%81%B5.jsonl",
+        "sha256": "9ec46cb78de6c04f506b742408ac4df059ec3efc7cb83080c75f537d8e86b516"
+      },
+      {
+        "url": "https://kaikki.org/thwiktionary/All%20languages%20combined/meaning/%E9%8E%BA/%E9%8E%BA/%E9%8E%BA.jsonl",
+        "sha256": "f924f1a43b0ea0275b4733178f0d177f26fdd8909e592bdfc7f15c73de3ed580"
+      },
+      {
+        "url": "https://kaikki.org/thwiktionary/All%20languages%20combined/meaning/%E5%AF%9D/%E5%AF%9D/%E5%AF%9D.jsonl.gz",
+        "sha256": "5f4be6de2bc792c0dd2d5b5b80e07f9c309289cabbad513547e0798e817fe419"
+      }
+    ]
+  }
+}

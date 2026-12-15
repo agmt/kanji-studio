@@ -1,0 +1,89 @@
+{
+  "fr": [
+    {
+      "spelling": "一期一会",
+      "jmdict_id": "1161700",
+      "original": null,
+      "replacement": [
+        "Toute rencontre est importante, car elle est peut-être unique."
+      ],
+      "reason": "The new definition exceeds the length limit for いちごいちえ. Retain the wording from the 2026-10-01 dump.",
+      "upstream": "https://fr.wiktionary.org/wiki/一期一会"
+    },
+    {
+      "spelling": "全て",
+      "jmdict_id": "1595730",
+      "original": null,
+      "replacement": [
+        "Tout, totalement."
+      ],
+      "reason": "The noun and adverb for すべて have separate definitions. Keep the adverb. Retain the wording from the 2026-10-01 dump.",
+      "upstream": "https://fr.wiktionary.org/wiki/全て"
+    },
+    {
+      "spelling": "同床異夢",
+      "jmdict_id": "1687720",
+      "original": null,
+      "replacement": [
+        "Partager le même lit mais pas les mêmes rêves.",
+        "Vivre sous le même toit mais pas sous les mêmes étoiles."
+      ],
+      "reason": "The new definition exceeds the length limit for どうしょういむ. Retain the wording from the 2026-10-01 dump.",
+      "upstream": "https://fr.wiktionary.org/wiki/同床異夢"
+    },
+    {
+      "spelling": "湯気",
+      "jmdict_id": "1448600",
+      "original": null,
+      "replacement": [
+        "Vapeur d’eau avec une condensation d’eau liquide visible."
+      ],
+      "reason": "The new definition exceeds the length limit for ゆげ. Retain the wording from the 2026-10-01 dump.",
+      "upstream": "https://fr.wiktionary.org/wiki/湯気"
+    },
+    {
+      "spelling": "素晴しい",
+      "jmdict_id": "1397300",
+      "original": null,
+      "replacement": [
+        "Merveilleux."
+      ],
+      "reason": "The entry for すばらしい now points to 素晴らしい. Retain the wording from the 2026-10-01 dump.",
+      "upstream": "https://fr.wiktionary.org/wiki/素晴しい"
+    },
+    {
+      "spelling": "花園",
+      "jmdict_id": "1577330",
+      "original": null,
+      "replacement": [
+        "Jardin de fleurs."
+      ],
+      "reason": "The entry also lists かえん. Keep the definition for はなぞの. Retain the wording from the 2026-10-01 dump.",
+      "upstream": "https://fr.wiktionary.org/wiki/花園"
+    }
+  ],
+  "th": [
+    {
+      "spelling": "上げる",
+      "jmdict_id": "1352320",
+      "original": null,
+      "replacement": [
+        "เพิ่ม, ยก",
+        "ให้",
+        "พูด; ร้อง; ทำ; ยก (เสียง)"
+      ],
+      "reason": "The entry now redirects to あげる, which covers several spellings. Retain the wording from the 2026-10-02 dump.",
+      "upstream": "https://th.wiktionary.org/wiki/上げる"
+    },
+    {
+      "spelling": "揚げる",
+      "jmdict_id": "2864817",
+      "original": null,
+      "replacement": [
+        "ทอด"
+      ],
+      "reason": "The entry now redirects to あげる, which covers several spellings. Retain the wording from the 2026-10-02 dump.",
+      "upstream": "https://th.wiktionary.org/wiki/揚げる"
+    }
+  ]
+}

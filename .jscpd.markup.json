@@ -1,0 +1,8 @@
+{
+  "path": ["web/src"],
+  "format": ["tsx", "jsx", "css"],
+  "ignore": ["**/*.test.*", "**/*.spec.*", "**/generated/**"],
+  "minLines": 15,
+  "minTokens": 100,
+  "reporters": ["console"]
+}
