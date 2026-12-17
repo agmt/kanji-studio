@@ -20,6 +20,11 @@ When you find a new pitfall, add it and the steps to avoid it in the same pull r
 - A redirect to sign-in does not show whether the live site works.
   Use the deployment URL from the latest successful **Deploy GitHub Pages** job.
   Report any access limit.
+- If the page is blank after a push, check the browser's Network panel for a 404 on `/web/src/main.tsx`.
+  Branch publishing can serve the source `index.html` before or after the **Kanji Studio** workflow publishes `dist/`.
+  Both deployments can report success.
+  Run `gh api 'repos/{owner}/{repo}/pages' --jq .build_type` from the repository.
+  If it prints `legacy`, [switch the source to GitHub Actions and publish the tested build](build.md#publish-the-site).
 - A tab that stays open during a deployment keeps the older app until you reload it.
   The browser can still use a cached file after a reload.
   Follow [Build and review](build.md) to compare the published build with the open tab.
