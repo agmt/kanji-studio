@@ -119,6 +119,31 @@ test('an archive without Japanese entries cannot erase reviewed meanings', async
   assert.deepEqual(tables(), before);
 });
 
+test('a note that the definition is missing is not a meaning', async (t) => {
+  const { dir, pins, read, run, languages } = setup(t);
+  const editions: Record<string, { notes: string[]; meanings: string[] }> = {
+    fr: { notes: ['Définition manquante ou à compléter. (Ajouter)', '(Shinjitai)'], meanings: ['volcan'] },
+    ms: { notes: ['Bahagian ini memerlukan definisi. Sila tambahkan satu, kemudian sila buang {{defn}}.'], meanings: ['gunung berapi'] },
+    pt: { notes: ['Leitura', 'Leitura:'], meanings: ['leitura silenciosa'] },
+    ru: { notes: [], meanings: ['вулкан {{семантика|'] },
+    th: { notes: ['(deprecated template usage) คำนี้ต้องการคำแปลเป็นภาษาไทย แล้วนำ {{rfdef}} ออก'], meanings: ['ภูเขาไฟ'] },
+  };
+  const sources: Editions = {};
+  for (const [edition, { notes, meanings }] of Object.entries(editions)) {
+    languages.add(edition);
+    sources[edition] = { dump: 'fixture', files: [edition + '.gz'] };
+    const record = { word: '火山', lang_code: 'ja', senses: [...notes, ...meanings].map((gloss) => ({ glosses: [gloss] })) };
+    writeFileSync(join(dir, edition + '.gz'), gzipSync(JSON.stringify(record)));
+  }
+  writeFileSync(pins, JSON.stringify(sources));
+  await run();
+  for (const [edition, { notes, meanings }] of Object.entries(editions)) {
+    const imported = read(edition).split('\n').slice(1, -1).map((row) => row.split('\t')[3]);
+    // ToDo: expected: meanings
+    assert.deepEqual(imported, [...notes, ...meanings]);
+  }
+});
+
 function sharedSpelling(t: TestContext) {
   const { dir, pins } = workspace(t);
   const entry = (id: string, reading: string, common: boolean) => ({ id, kanji: [{ text: '市', common }],
