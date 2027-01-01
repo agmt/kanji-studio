@@ -1,0 +1,11 @@
+{
+  // Follow Vite imports without running the code that reads the dictionary stamp.
+  "vite": { "config": [] },
+  "entry": [
+    "vite.config.ts",
+    // The font update in docs/attribution.md runs this file directly.
+    "tools/generate-seal-stylesheet.ts",
+    // The coverage survey in docs/data-sources.md runs this file directly.
+    "tools/survey-sources.ts"
+  ]
+}

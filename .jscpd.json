@@ -1,0 +1,8 @@
+{
+  "path": ["."],
+  "format": ["typescript", "tsx", "css"],
+  "ignore": ["**/*.test.*", "**/*.spec.*"],
+  "minLines": 6,
+  "minTokens": 40,
+  "reporters": ["console"]
+}
