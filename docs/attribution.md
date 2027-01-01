@@ -82,6 +82,7 @@ If an edition describes a word several times, such as a noun and a suffix, the l
 If the reading does not fit JMdict, the library uses the meaning only if the word has no other meaning in that edition.
 It never uses a name with such a reading.
 The library keeps up to three glosses, whatever their length.
+The import skips a text that only says that the definition is missing, such as the Thai note “คำนี้ต้องการคำแปล…” (this word needs a translation).
 
 Kaikki gives no reading for many words, although the original Wiktionary page names it.
 For a spelling that several JMdict entries share, the import finds the reading in this order.

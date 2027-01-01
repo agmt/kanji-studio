@@ -137,10 +137,9 @@ test('a note that the definition is missing is not a meaning', async (t) => {
   }
   writeFileSync(pins, JSON.stringify(sources));
   await run();
-  for (const [edition, { notes, meanings }] of Object.entries(editions)) {
+  for (const [edition, { meanings }] of Object.entries(editions)) {
     const imported = read(edition).split('\n').slice(1, -1).map((row) => row.split('\t')[3]);
-    // ToDo: expected: meanings
-    assert.deepEqual(imported, [...notes, ...meanings]);
+    assert.deepEqual(imported, meanings);
   }
 });
 

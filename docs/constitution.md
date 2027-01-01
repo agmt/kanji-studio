@@ -81,6 +81,7 @@ Use Kaikki’s Wiktionary extracts for non-English word meanings.
 Store them in one file per meaning language.
 Keep the meanings of every kanji spelling, even if several JMdict entries share it (the owner said “I want all kanjis”).
 Import a meaning whatever its length (the owner said “remove limit”).
+Skip a text that only says that the definition is missing, but keep surnames and first names (the owner chose “Skip placeholders”).
 Match a meaning by spelling and reading where Wiktionary gives the reading.
 If Kaikki gives no reading for a spelling that several JMdict entries share, read the original Wiktionary page (the owner chose “Read original pages”).
 If the page does not settle the reading, use one reviewed list in the repository that names the source of every row.
