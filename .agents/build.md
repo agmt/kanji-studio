@@ -50,8 +50,8 @@ In `tools/sources.ts`, `readSource` prints the URL and size of each file for the
 It downloads missing files from the pinned URLs.
 The cache path of a file is its URL, so a new version never reuses an old file.
 
-The **Verify site** job generates `build/data/` and packages the site under `dist/`.
-The **Deploy GitHub Pages** job publishes that tested build.
+The **Verify site** job generates `build/data/` and saves the tested site from `dist/`.
+The [**Publish site** workflow](../.github/workflows/publish.yml) publishes that tested build.
 The browser reads the index, words, and character details from Pages as needed.
 It loads optional fonts from the providers in the [attribution record](../docs/attribution.md#minchō-display-font).
 
@@ -125,21 +125,36 @@ After a long period of inactivity, make sure the [schedule](https://docs.github.
 
 ### Preview a pull request
 
-After [setup](../README.md#build-and-run), you can preview the exact build from a pull request.
+Each open pull request has a public preview at `https://agmt.github.io/kanji-studio/pr-<number>/`.
+It shows the newest build that passed all tests.
+The preview keeps its own progress in the browser, so a review does not change the progress on the published site.
+
+The **Publish site** workflow starts after each successful **Kanji Studio** run.
+It collects the newest saved build of the default branch and of the ten newest open pull requests.
+Then it publishes them together, because GitHub Pages replaces the whole site each time.
+It ignores pull requests from forks, because anyone can open one.
+A preview disappears at the first publication after the pull request closes.
+GitHub keeps a saved build for 90 days.
+
+`workflow_run` starts only the version of `publish.yml` on the default branch.
+A change to that file takes effect after the merge.
+
+To run a preview without the public address, follow these steps after [setup](../README.md#build-and-run).
 
 1. In **Actions → Kanji Studio**, open the pull request run.
-2. Download the `kanji-studio-review` artifact within seven days.
-3. Extract it to `../kanji-studio-review/` beside the repository.
+2. Download the `kanji-studio-build` artifact.
+3. Extract it to `../kanji-studio-build/` beside the repository.
    This folder must contain `index.html`.
-4. From the repository root, run `npm run preview -- --outDir ../kanji-studio-review`.
+4. From the repository root, run `npm run preview -- --outDir ../kanji-studio-build`.
 
 ### Publish the site
 
 In [**Settings → Pages → Build and deployment → Source**](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), select **GitHub Actions**.
-After a push to the default branch, the workflow publishes the site if all tests pass.
-To publish it again, select the default branch in **Actions → Kanji Studio → Run workflow**.
+After a push to the default branch, the site is published if all tests pass.
+To build and publish it again, select the default branch in **Actions → Kanji Studio → Run workflow**.
+To publish the saved builds again, select the default branch in **Actions → Publish site → Run workflow**.
 
-Open the URL in **Deploy GitHub Pages**.
+Open the URL in the **Deploy GitHub Pages** job of **Publish site**.
 For a direct link, add `#/kanji/山` to the site URL.
 Reload the entry.
 Open **Writing** to see the stroke pad.

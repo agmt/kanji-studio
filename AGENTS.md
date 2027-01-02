@@ -75,7 +75,7 @@ Create a release tag only at the owner's request.
 - For a documentation-only change, leave the description empty.
   For a task without an issue, write its [record](#every-task-has-one-record-on-the-board) in the description.
   For a task with an issue, write only `Tracking issue: #N`, never `Closes`.
-  Add `Review build:` and the link to the [`kanji-studio-review` artifact](.agents/build.md#preview-a-pull-request) from the **Kanji Studio** workflow run.
+  Add `Preview:` and the address of the [pull request preview](.agents/build.md#preview-a-pull-request).
   Put a blank line between entries.
 - When the target changes, rebase the session branch onto it.
   Never merge the target into the session branch.
@@ -176,7 +176,7 @@ Squash your branch and report both actions in one line.
 - Deploy through the workflow in the repository.
   Follow the session's workflow run to completion.
   Check the published build before you call it ready.
-  Report the pull request, workflow run, review build, and any checks that remain for the reviewer.
+  Report the pull request, workflow run, preview, and any checks that remain for the reviewer.
 - End the report with the work you completed and what remains.
   Do not end with an offer or a question about continuing.
 

@@ -107,5 +107,6 @@ Keep all project work in Git.
 Use the GitHub repository `kanji-studio`.
 Keep private history out of the public repository.
 Use GitHub Actions to check changes and deploy the site to GitHub Pages.
+Publish a preview page on GitHub Pages for each open pull request.
 Open one pull request per working session for the owner to review.
 Follow the [working conventions](../AGENTS.md) for branches, checks, and handoff.
