@@ -17,6 +17,25 @@ async function exportFile(page: Page) {
   };
 }
 
+async function drawStroke(page: Page, reverse = false, offset = 0) {
+  const pad = page.getByLabel('Kanji writing pad');
+  // The pad ends below the default viewport, and a stroke that starts there never reaches it.
+  await pad.scrollIntoViewIfNeeded();
+  const points = await pad.evaluate((svg, offset) => {
+    const path = svg.querySelectorAll<SVGPathElement>('path[stroke="transparent"]')[offset];
+    const matrix = path.getScreenCTM()!;
+    return Array.from({ length: 33 }, (_, i) => {
+      const p = path.getPointAtLength((path.getTotalLength() * i) / 32).matrixTransform(matrix);
+      return [p.x, p.y];
+    });
+  }, offset);
+  if (reverse) points.reverse();
+  await page.mouse.move(points[0][0], points[0][1]);
+  await page.mouse.down();
+  for (const [x, y] of points.slice(1)) await page.mouse.move(x, y);
+  await page.mouse.up();
+}
+
 test('recognition session saves ten reviews and exports readable JSON after reload', async ({
   page,
 }) => {
@@ -259,23 +278,7 @@ test('writing rejects reversal, checks each stroke, and reveals a component revi
   await expect(page.locator('.writing-prompt [lang="ja"]')).toBeVisible();
   await expect(page.locator('.writing-prompt strong')).toHaveCount(0);
   const pad = page.getByLabel('Kanji writing pad');
-  async function draw(reverse = false, offset = 0) {
-    // The pad ends below the default viewport, and a stroke that starts there never reaches it.
-    await pad.scrollIntoViewIfNeeded();
-    const points = await pad.evaluate((svg, offset) => {
-      const path = svg.querySelectorAll<SVGPathElement>('path[stroke="transparent"]')[offset];
-      const matrix = path.getScreenCTM()!;
-      return Array.from({ length: 33 }, (_, i) => {
-        const p = path.getPointAtLength((path.getTotalLength() * i) / 32).matrixTransform(matrix);
-        return [p.x, p.y];
-      });
-    }, offset);
-    if (reverse) points.reverse();
-    await page.mouse.move(points[0][0], points[0][1]);
-    await page.mouse.down();
-    for (const [x, y] of points.slice(1)) await page.mouse.move(x, y);
-    await page.mouse.up();
-  }
+  const draw = (reverse?: boolean, offset?: number) => drawStroke(page, reverse, offset);
   await draw(false, 1);
   await expect(page.locator('.writing-pad .meta')).toHaveText('Stroke 1 of 3');
   await expect(page.getByRole('status')).toContainText('That line fits a different stroke in this kanji.');
@@ -735,6 +738,44 @@ test('finishing 火 keeps the mobile pad and action in place and opens the entry
   expect((await exportFile(page)).reviews).toHaveLength(1);
 });
 
+test('Show next stroke and Show answer draw the strokes in order, and a shown answer counts as a miss', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => { Math.random = () => 0.999999; });
+  const animations = () => page.locator('.pad g path').evaluateAll((paths) => paths.map((path) => {
+    const { animationName, animationDelay, animationDuration } = getComputedStyle(path);
+    return animationName === 'none' ? null : [animationDelay, animationDuration];
+  }));
+  const answer = page.getByRole('button', { name: 'Show answer' });
+  const strokes = page.locator('.pad path[stroke="#344258"]');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await page.goto('/#/practice/writing');
+  await drawStroke(page);
+  await expect(strokes).toHaveCount(1);
+  await page.getByRole('button', { name: 'Show next stroke' }).click();
+  await expect(page.locator('.pad path[stroke="#aebac5"]')).toHaveCount(1);
+  expect(await animations()).toEqual([null, ['0s', '0.6s'], null]);
+  await answer.click();
+  await expect(strokes).toHaveCount(3);
+  expect(await animations()).toEqual([null, ['0s', '0.15s'], ['0.15s', '0.15s']]);
+  await expect(page.getByRole('status')).toHaveText('Review this card');
+  await expect(page.locator('.writing-pad .meta')).toHaveText('3 strokes');
+  await expect(answer).toHaveCount(0);
+  await expect(page.getByText(/Writing knowledge for 山/)).toContainText('0%');
+  await next.click();
+  await expect(page.getByText('Card 2 / 10')).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await answer.click();
+  await expect(next).toBeVisible();
+  expect(new Set(await animations())).toEqual(new Set([null]));
+  const { reviews } = await exportFile(page);
+  expect(reviews).toHaveLength(2);
+  for (const review of reviews) {
+    expect(review).toMatchObject({ mode: 'writing', correct: false });
+    expect(review).not.toHaveProperty('drawingQuality');
+  }
+});
+
 test('kanji script switches real glyphs while browsing, practising and reviewing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
@@ -993,6 +1034,61 @@ test('changing Kanji script keeps answer choices on the current card', async ({ 
     await page.getByLabel('Kanji script').selectOption('normal');
     await page.getByLabel('School grade').selectOption('1');
   }
+});
+
+test('changing the language at the top keeps the practice session and the drawn strokes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => { Math.random = () => 0.999999; });
+  await page.goto('/#/desk');
+  const language = page.getByLabel('Language for meanings');
+  await language.selectOption('fr');
+  const mountain = page.locator('.library-preview a').first();
+  await expect(mountain).toContainText('Montagne');
+  await page.reload();
+  await expect(language).toHaveValue('fr');
+  await expect(mountain).toContainText('Montagne');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  const library: Kanji[] = await (await page.request.get('/data/index.json')).json();
+  const choices = page.locator('.choices button span');
+  const prompt = page.locator('.prompt-kanji');
+  const switchTo = async (code: string) => {
+    // Any second shuffle would differ from the first.
+    await page.evaluate(() => { Math.random = () => 0; });
+    await language.selectOption(code);
+  };
+  await page.goto('/#/practice/recognition');
+  await choices.first().click();
+  await page.getByRole('button', { name: 'Next card' }).click();
+  await expect(page.getByText('Card 2 / 10')).toBeVisible();
+  const text = await prompt.innerText();
+  const { meanings } = library.find((k) => k.char === text)!;
+  const place = (await choices.allTextContents()).indexOf(meanings.fr![0]);
+  expect(place).toBeGreaterThanOrEqual(0);
+  await switchTo('de');
+  await expect(choices.nth(place)).toHaveText(meanings.de![0]);
+  await expect(prompt).toHaveText(text);
+  await expect(page.getByText('Card 2 / 10')).toBeVisible();
+
+  await page.goto('/#/practice/reading');
+  const readings = await choices.allTextContents();
+  await switchTo('fr');
+  await expect(language).toHaveValue('fr');
+  expect(await choices.allTextContents()).toEqual(readings);
+
+  await page.goto('/#/practice/writing');
+  const clue = page.locator('.writing-prompt strong');
+  const before = await clue.innerText();
+  await drawStroke(page);
+  const progress = page.locator('.writing-pad .meta');
+  await expect(progress).toContainText('Stroke 2 of');
+  await switchTo('ru');
+  await expect(clue).not.toHaveText(before);
+  await expect(clue.locator('span')).toHaveAttribute('lang', 'ru');
+  await expect(progress).toContainText('Stroke 2 of');
+  await expect(page.locator('.pad path[stroke="#344258"]')).toHaveCount(1);
+  const { reviews } = await exportFile(page);
+  expect(reviews.map((r) => r.language)).toEqual(['fr']);
 });
 
 for (const action of ['Delete list', 'Save list']) {

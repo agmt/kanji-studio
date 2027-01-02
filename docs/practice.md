@@ -61,12 +61,17 @@ For older reviews without a drawing score, a correct first try counts as 100%.
 A missed first try counts as 0%.
 
 After a missed stroke, the pad tells you what to try again.
+**Show next stroke** draws the next stroke in grey, so that you see its direction.
+**Show answer** quickly draws the rest of the kanji in the correct order and ends the card.
+The app saves that card as **Needs practice**, and it counts as 0%.
+If your system asks for reduced motion, the strokes appear without the animation.
 The finished drawing stays on the pad.
 Select **Next** or **Finish session** to continue.
 
 ## Languages and fonts
 
-**Settings → Language for meanings** offers 17 languages.
+Use **Language for meanings** at the top of the page or in **Settings** to choose one of 17 languages.
+If you change it during practice, the session, your answers, and the drawn strokes stay.
 If a translation is missing, the app shows English.
 All answer choices on a **Recognition** card use the same language.
 If a Japanese example reveals the answer, **Recognition** and **Writing** show a shorter clue.

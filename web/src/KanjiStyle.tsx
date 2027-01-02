@@ -21,7 +21,7 @@ export function KanjiStyleSheet({ style }: { style: Style }) {
 export function KanjiStyleControl() {
   const preference = useContext(KanjiStyleContext)!;
   return (
-    <label className="kanji-style-control">
+    <label>
       Kanji script
       <select value={preference.style} onChange={(e) => preference.changeStyle(e.target.value as Style)}>
         <option value="normal">Normal</option>

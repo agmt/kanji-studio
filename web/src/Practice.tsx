@@ -37,6 +37,8 @@ function practiceMeanings(k: Kanji, language: Language) {
   return { ...meanings, [lang]: clues };
 }
 
+const texts = (cards: Card[]) => cards.map((c) => c.text);
+
 function shuffle<T>(items: T[]) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -117,8 +119,8 @@ export function Practice({
       live = false;
     };
   }, [compound, retry, words]);
-  const language = settings.language;
-  const { kanjiStyle, readingType: preferredType, ...practiceSettings } = settings;
+  // A new script or meaning language redraws the page and keeps the session.
+  const { kanjiStyle, language, readingType: preferredType, ...practiceSettings } = settings;
   const readingType = mode === 'reading' ? preferredType : undefined;
   const pool: Card[] = useMemo(() => {
     if (compound) {
@@ -211,7 +213,7 @@ function Session({
       return chars.every((c) => entries.get(c)!.grade <= grade);
     });
   }, [pool, kanji, list, grade, jlpt, customKanji]);
-  function newDeck(after?: Card) {
+  function newDeck(after?: string) {
     if (settings.list === 'repetition' || settings.list === 'all') {
       const repeat = settings.list === 'repetition';
       const scoreMode = repeat ? mode : 'recognition';
@@ -226,10 +228,10 @@ function Session({
           || a.text.localeCompare(b.text, 'ja'));
       // Reading and Writing do not change recognition scores, so resume after the last card.
       if (!repeat && mode !== 'recognition' && after) {
-        const start = eligible.findIndex((card) => card.text === after.text) + 1;
-        if (start < eligible.length) return eligible.slice(start, start + 10);
+        const start = eligible.findIndex((card) => card.text === after) + 1;
+        if (start < eligible.length) return texts(eligible.slice(start, start + 10));
       }
-      return eligible.slice(0, 10);
+      return texts(eligible.slice(0, 10));
     }
     const last = new Map(
       reviews
@@ -241,22 +243,29 @@ function Session({
       const r = last.get(c.text);
       return !r ? 1 : r.correct ? 2 : 0;
     };
-    return shuffle(candidates)
+    return texts(shuffle(candidates)
       .sort(
         (a, b) =>
           rank(a) - rank(b) ||
           (last.get(a.text)?.date || '').localeCompare(last.get(b.text)?.date || '')
       )
-      .slice(0, 10);
+      .slice(0, 10));
   }
   const [deck, setDeck] = useState(() => newDeck());
-  const batches = useMemo(() => studyBatches(kanji, deck.map((c) => c.text)), [kanji, deck]);
+  const batches = useMemo(() => studyBatches(kanji, deck), [kanji, deck]);
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<boolean | null>(null);
   const [score, setScore] = useState(0);
   const [typed, setTyped] = useState('');
   const locked = useRef(false);
-  const card = deck[index];
+  const cards = useMemo(() => new Map(pool.map((c) => [c.text, c])), [pool]);
+  const card = cards.get(deck[index])!;
+  // One draw per card keeps the answer choices in place when the language changes.
+  const draw = useMemo(() => ({
+    candidates: shuffle(texts(candidates)),
+    pool: shuffle(texts(pool)),
+    places: shuffle([0, 1, 2, 3]),
+  }), [deck, index]);
   const meaningLanguage = card && resolveMeanings(card.meanings, settings.language).language;
   const typedReading = mode === 'reading' && settings.reading === 'type';
   const options = useMemo(() => {
@@ -268,19 +277,19 @@ function Session({
     const answers = values(card);
     const used = new Set([...answers, ...card.alternateMeanings ?? []].map(key));
     const choices = [{ text: answers[0], correct: true }];
-    function addChoices(cards: Card[]) {
-      for (const other of shuffle(cards)) {
-        const label = values(other)[0];
-        if (!label || used.has(key(label)) || other.text === card.text) continue;
+    function addChoices(drawn: string[]) {
+      for (const text of drawn) {
+        const label = values(cards.get(text)!)[0];
+        if (!label || used.has(key(label)) || text === card.text) continue;
         used.add(key(label));
         choices.push({ text: label, correct: false });
         if (choices.length === 4) break;
       }
     }
-    addChoices(candidates);
-    if (choices.length < 4 && candidates !== pool) addChoices(pool);
-    return shuffle(choices);
-  }, [card, mode, candidates, pool, typedReading, meaningLanguage]);
+    addChoices(draw.candidates);
+    if (choices.length < 4 && candidates !== pool) addChoices(draw.pool);
+    return draw.places.flatMap((i) => choices[i] ?? []);
+  }, [card, cards, draw, mode, candidates, pool, typedReading, meaningLanguage]);
   function answer(correct: boolean, drawingQuality?: number) {
     if (locked.current) return;
     locked.current = true;

@@ -1,0 +1,69 @@
+name: Publish site
+
+on:
+  workflow_run:
+    workflows: [Kanji Studio]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  pull-requests: read
+  pages: write
+  id-token: write
+
+# Each run publishes the newest builds, so a waiting run can replace another waiting run.
+concurrency:
+  group: publish-site
+
+jobs:
+  deploy:
+    name: Deploy GitHub Pages
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'schedule' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Collect the site and the previews
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # Anyone can open a pull request from a fork, so publish only builds of this repository's branches.
+          gh api --paginate "repos/$GH_REPO/actions/artifacts?name=kanji-studio-build&per_page=100" --jq '
+            .artifacts[] | select(.expired | not)
+            | select(.workflow_run.head_repository_id == .workflow_run.repository_id)
+            | [.created_at, .workflow_run.id, .workflow_run.head_branch] | @tsv' | sort -r > builds.tsv
+          newest_run() { awk -F '\t' -v branch="$1" '$3 == branch { print $2; exit }' builds.tsv; }
+
+          run=$(newest_run "$DEFAULT_BRANCH")
+          if [ -z "$run" ]; then
+            echo "::error::No saved build of $DEFAULT_BRANCH. Run the Kanji Studio workflow on $DEFAULT_BRANCH."
+            exit 1
+          fi
+          gh run download "$run" --name kanji-studio-build --dir site
+
+          # GitHub Pages allows 1 GB, which fits the site and ten previews.
+          gh pr list --limit 10 --json number,headRefName,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | [.number, .headRefName] | @tsv' > previews.tsv
+          while IFS=$'\t' read -r number branch; do
+            run=$(newest_run "$branch")
+            if [ -z "$run" ]; then
+              echo "::notice::Pull request $number has no saved build."
+              continue
+            fi
+            gh run download "$run" --name kanji-studio-build --dir "site/pr-$number"
+          done < previews.tsv
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/
+      - name: Publish the collected builds
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

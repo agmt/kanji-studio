@@ -14,6 +14,26 @@ test('the site omits build metadata and credits only published corrections', () 
   if (active) expect(readFileSync(data + name, 'utf8')).toBe(readFileSync(source, 'utf8'));
 });
 
+test('a pull request preview keeps its progress apart from the published site', async ({ page }) => {
+  const site = 'http://pages.test/kanji-studio/';
+  await page.route(site + '**', (route) => {
+    const path = new URL(route.request().url()).pathname.replace(/^\/kanji-studio\/(pr-\d+\/)?/, '');
+    return route.fulfill({ path: 'dist/' + (path || 'index.html') });
+  });
+  const language = page.getByLabel('Language for meanings');
+  await page.goto(site);
+  await language.selectOption('fr');
+  await page.goto(site + 'pr-2/');
+  await expect(language).toHaveValue('en');
+  await language.selectOption('de');
+  await page.goto(site + 'pr-31/');
+  await expect(language).toHaveValue('en');
+  await page.goto(site + 'pr-2/');
+  await expect(language).toHaveValue('de');
+  await page.goto(site);
+  await expect(language).toHaveValue('fr');
+});
+
 test('GitHub Pages keeps deep links, writing practice and source downloads under the project path', async ({ page }) => {
   const base = '/kanji-studio/';
   const server = await preview({ base, preview: { host: '127.0.0.1', port: 0 } });

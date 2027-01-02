@@ -6,7 +6,9 @@ interface StudyDB extends DBSchema {
   settings: { key: string; value: Settings };
 }
 function openStudyDB() {
-  return openDB<StudyDB>('kanji-studio', 1, {
+  // A pull request preview shares its origin, and so its storage, with the published site.
+  const preview = location.pathname.match(/\/pr-\d+\//)?.[0] ?? '';
+  return openDB<StudyDB>('kanji-studio' + preview, 1, {
     upgrade(database) {
       database.createObjectStore('reviews', { keyPath: 'id' });
       database.createObjectStore('settings');

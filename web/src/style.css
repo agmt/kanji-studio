@@ -206,7 +206,6 @@ main {
   padding: 27px clamp(24px, 3.25vw, 60px) 50px;
 }
 .breadcrumb,
-.date,
 .section-head a,
 .library-meta,
 .hero p,
@@ -253,14 +252,6 @@ main {
   height: 31px;
   background: #b94e40;
   border-radius: 3px;
-}
-.date {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 7px 11px;
-  font-size: 0.83rem;
-  color: #596477;
 }
 .desk-lead {
   display: grid;
@@ -675,13 +666,42 @@ select {
 .component-entry .readings {
   margin: 8px 0 14px;
 }
+.writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
 .writing-action {
   width: min(14rem, 100%);
 }
-.kanji-style-control {
+/* The dash starts just before the path, so its round end leaves no dot there. */
+@keyframes draw-stroke {
+  from {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 0;
+  }
+}
+.stroke-drawn {
+  animation: draw-stroke linear backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stroke-drawn {
+    animation: none;
+  }
+}
+.workspace-controls,
+.workspace-controls label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 8px 16px;
+}
+.workspace-controls label {
   gap: 6px 10px;
   font-size: 0.875rem;
 }
@@ -937,9 +957,6 @@ select {
   .hero-content {
     padding: 20px;
   }
-  .date {
-    font-size: 0.78rem;
-  }
 }
 @media (max-width: 700px) {
   main {
@@ -1087,14 +1104,8 @@ select {
   .mode-card h3 {
     font-size: 1.02rem;
   }
-  .date {
-    padding-inline: 7px;
-  }
   .heading-line {
     gap: 8px;
-  }
-  .date svg {
-    width: 13px;
   }
   .library-controls {
     flex-wrap: wrap;

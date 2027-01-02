@@ -73,7 +73,7 @@ npm ci
   The owner may merge the pull request within minutes.
   After the merge, use the next branch for any remaining work.
 - If a label, hint, or message changes, search the tests with `git grep -n '<old words>' -- tests`.
-- For workflow changes, run `actionlint .github/workflows/pages.yml` before the push.
+- For workflow changes, run `actionlint` before the push.
 
 ## Git and GitHub
 

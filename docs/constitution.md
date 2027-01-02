@@ -40,7 +40,8 @@ All three modes offer JLPT levels, school years, custom lists, **Repetition**, a
 It puts the weakest prompts first.
 **All** includes prompts with recognition accuracy below 70% and orders them by popularity.
 
-Learners can choose the script while they study kanji.
+Learners can choose the meaning language and the script at the top of each study page.
+When the learner changes the language, redraw the page and keep the session, the answers, and the drawn strokes (the owner said “just redraw current page, keep everything (progress, drawn parts etc)”).
 The choices include normal type and tenshotai (seal script).
 Use the stylesheet as the single source for seal font coverage.
 Publish the font credits and licences together.
@@ -50,6 +51,8 @@ Request external fonts only when the learner chooses a non-standard script.
 ## Review and reference
 
 Name the preferences page **Settings**.
+In **Writing**, **Show next stroke** draws the next stroke with an animation.
+**Show answer** draws the remaining strokes very quickly in the correct order and ends the card (the owner chose the name and “The card ends”).
 After the last correct stroke, **Writing** keeps the prompt and completed drawing in place.
 The learner selects **Next** or **Finish session** on the writing pad.
 
@@ -104,5 +107,6 @@ Keep all project work in Git.
 Use the GitHub repository `kanji-studio`.
 Keep private history out of the public repository.
 Use GitHub Actions to check changes and deploy the site to GitHub Pages.
+Publish a preview page on GitHub Pages for each open pull request.
 Open one pull request per working session for the owner to review.
 Follow the [working conventions](../AGENTS.md) for branches, checks, and handoff.

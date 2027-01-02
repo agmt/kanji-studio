@@ -54,6 +54,7 @@ This keeps ownership of `test-results/` with that user.
 
 In `tests/pages.spec.ts`, the browser opens the production build under the GitHub project path.
 The test covers the kanji entry and writing pad.
+Another test checks that a pull request preview keeps its own progress.
 It compares local **Data sources** downloads with the files in the build.
 
 ## Where a test goes
@@ -86,6 +87,6 @@ It compares local **Data sources** downloads with the files in the build.
   Preserve existing score boundaries, expected answers, and layout limits.
   If a request requires a different expectation, show the old and new results in the task's record.
   Update the test with the change.
-- Record the command, result, and review build in the [task's record](../AGENTS.md#every-task-has-one-record-on-the-board).
+- Record the command, result, and preview in the [task's record](../AGENTS.md#every-task-has-one-record-on-the-board).
   If a test fails, reproduce the failure.
   Fix its cause before the push.

@@ -1,8 +1,13 @@
 import { useRef, useState, type PointerEvent } from 'react';
-import { ArrowRight, Eye } from 'lucide-react';
+import { ArrowRight, Eye, PencilLine } from 'lucide-react';
 import type { Kanji, Settings } from './model';
 import { useDetail } from './KanjiEntry';
 import { gradeStroke, SAMPLES, type Grade, type Point, type Stroke } from './strokes';
+
+// Milliseconds. A kanji with many strokes still appears within ANSWER_TIME.
+const HINT_TIME = 600;
+const ANSWER_STROKE_TIME = 150;
+const ANSWER_TIME = 1200;
 
 // A stroke in the wrong order or direction gets zero scores that were never measured.
 const scoredVerdicts: Grade['verdict'][] = ['accepted', 'placement', 'shape'];
@@ -46,7 +51,7 @@ export function Writing({
 }: {
   kanji: Kanji;
   settings: Settings;
-  done: (correct: boolean, drawingQuality: number) => void;
+  done: (correct: boolean, drawingQuality?: number) => void;
   result: boolean | null;
   next: () => void;
   last: boolean;
@@ -117,10 +122,18 @@ export function Writing({
   }
   if (detail.error) return <button onClick={detail.retry}>Retry loading the writing pad</button>;
   if (!detail.data) return <p>Loading writing pad…</p>;
+  const { paths } = detail.data;
+  const answerShown = result !== null && quality === undefined;
+  const answerStrokeTime = Math.min(ANSWER_STROKE_TIME, ANSWER_TIME / (paths.length - stroke));
+  function animate(i: number) {
+    if (answerShown && i >= stroke)
+      return { animationDuration: answerStrokeTime + 'ms', animationDelay: (i - stroke) * answerStrokeTime + 'ms' };
+    if (result === null && hint && i === stroke) return { animationDuration: HINT_TIME + 'ms' };
+  }
   return (
     <div className="writing-pad">
       <span className="meta">
-        Stroke {stroke + 1} of {detail.data.paths.length}
+        {answerShown ? paths.length + ' strokes' : `Stroke ${stroke + 1} of ${paths.length}`}
       </span>
       <svg
         className="pad"
@@ -145,19 +158,25 @@ export function Writing({
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          {detail.data.paths.map((d, i) => (
-            <path
-              d={d}
-              key={i}
-              stroke={
-                result !== null || i < stroke
-                  ? '#344258'
-                  : i === stroke && hint
-                    ? '#aebac5'
-                    : 'transparent'
-              }
-            />
-          ))}
+          {paths.map((d, i) => {
+            const animation = animate(i);
+            return (
+              <path
+                d={d}
+                key={i}
+                pathLength={1}
+                className={animation && 'stroke-drawn'}
+                style={animation}
+                stroke={
+                  result !== null || i < stroke
+                    ? '#344258'
+                    : i === stroke && hint
+                      ? '#aebac5'
+                      : 'transparent'
+                }
+              />
+            );
+          })}
           <polyline points={line} stroke="#bf4b35" />
         </g>
       </svg>
@@ -166,11 +185,13 @@ export function Writing({
           ? message || 'Draw with your finger, stylus, or mouse.'
           : result
             ? 'Correct'
-            : 'Completed with practice'}
+            : answerShown
+              ? 'Review this card'
+              : 'Completed with practice'}
         <span className="drawing-scores">
           {quality !== undefined
             ? <strong>Drawing quality {quality}%</strong>
-            : grade && scoredVerdicts.includes(grade.verdict) &&
+            : grade && !answerShown && scoredVerdicts.includes(grade.verdict) &&
               <>Placement {grade.placement}% · Shape {grade.shape}%</>}
         </span>
       </p>
@@ -179,16 +200,27 @@ export function Writing({
           {last ? 'Finish session' : 'Next'} <ArrowRight size={16} />
         </button>
       ) : (
-        <button
-          className="secondary writing-action"
-          onClick={() => {
-            setHint(true);
-            missed.current = true;
-          }}
-          disabled={hint}
-        >
-          <Eye size={16} /> Show next stroke
-        </button>
+        <div className="writing-actions">
+          <button
+            className="secondary writing-action"
+            onClick={() => {
+              setHint(true);
+              missed.current = true;
+            }}
+            disabled={hint}
+          >
+            <Eye size={16} /> Show next stroke
+          </button>
+          <button
+            className="secondary writing-action"
+            onClick={() => {
+              cancel();
+              done(false);
+            }}
+          >
+            <PencilLine size={16} /> Show answer
+          </button>
+        </div>
       )}
     </div>
   );
