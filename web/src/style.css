@@ -206,7 +206,6 @@ main {
   padding: 27px clamp(24px, 3.25vw, 60px) 50px;
 }
 .breadcrumb,
-.date,
 .section-head a,
 .library-meta,
 .hero p,
@@ -253,14 +252,6 @@ main {
   height: 31px;
   background: #b94e40;
   border-radius: 3px;
-}
-.date {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 7px 11px;
-  font-size: 0.83rem;
-  color: #596477;
 }
 .desk-lead {
   display: grid;
@@ -937,9 +928,6 @@ select {
   .hero-content {
     padding: 20px;
   }
-  .date {
-    font-size: 0.78rem;
-  }
 }
 @media (max-width: 700px) {
   main {
@@ -1087,14 +1075,8 @@ select {
   .mode-card h3 {
     font-size: 1.02rem;
   }
-  .date {
-    padding-inline: 7px;
-  }
   .heading-line {
     gap: 8px;
-  }
-  .date svg {
-    width: 13px;
   }
   .library-controls {
     flex-wrap: wrap;

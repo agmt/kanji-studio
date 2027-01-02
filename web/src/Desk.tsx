@@ -2,7 +2,6 @@ import { practiceModes } from './practiceModes';
 import { Gloss } from './Gloss';
 import {
   BookOpen,
-  CalendarDays,
   ChevronRight,
   CirclePlay,
   Flame,
@@ -56,7 +55,6 @@ export function Desk({
   settings: Settings;
   reviews: Review[];
 }) {
-  const date = new Date();
   const today = todayCount(reviews);
   const lastMode: Mode = reviews.at(-1)?.mode || 'recognition';
   return (
@@ -65,10 +63,6 @@ export function Desk({
         <div className="heading-line">
           <span className="heading-mark" />
           <h1>Study desk</h1>
-        </div>
-        <div className="date">
-          <CalendarDays size={16} />
-          {date.toLocaleDateString('en', { weekday: 'short', month: 'short', day: 'numeric' })}
         </div>
       </header>
       <div className="desk-lead">
