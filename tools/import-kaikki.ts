@@ -23,6 +23,8 @@ type Pages = (edition: string, words: string[], dump: string) => Promise<Record<
 type Meanings = Map<string, Set<string>>;
 
 const REVIEWERS = ['enwiktionary', 'jmdict', 'AI'];
+// Wiktionary editors leave these texts where a definition is still missing.
+const MISSING_DEFINITION = /\{\{(defn|rfdef)\}\}|^Définition manquante|^\(Shinjitai\)$|^Leitura:?$/;
 
 // Kaikki replaces files at the same address, so keep the downloads of each dump apart.
 const dumpCache = (dump: string, cache = CACHE) => join(cache, 'kaikki', dump);
@@ -104,6 +106,7 @@ export async function selectEntries(
       const gloss = value.trim().replace(/\s+/g, ' ').replace(/^\[[^\]]*\d[^\]]*\] ?/, '');
       // French pages about a character can list its codes in place of a meaning: “* Grade : Niveau 9 * Code JIS X 0208 : 367A”.
       if (!(LETTERS[lang] ?? LATIN).test(gloss) || /[ぁ-ヿ一-鿿]|\bGrade ?:/.test(gloss)) continue;
+      if (MISSING_DEFINITION.test(gloss)) continue;
       if (!entries.has(word)) entries.set(word, new Map());
       const found = entries.get(word)!;
       if (!found.has(lang)) found.set(lang, { fitting: new Map(), other: new Map() });
