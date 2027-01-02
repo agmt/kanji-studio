@@ -40,7 +40,8 @@ All three modes offer JLPT levels, school years, custom lists, **Repetition**, a
 It puts the weakest prompts first.
 **All** includes prompts with recognition accuracy below 70% and orders them by popularity.
 
-Learners can choose the script while they study kanji.
+Learners can choose the meaning language and the script at the top of each study page.
+When the learner changes the language, redraw the page and keep the session, the answers, and the drawn strokes (the owner said “just redraw current page, keep everything (progress, drawn parts etc)”).
 The choices include normal type and tenshotai (seal script).
 Use the stylesheet as the single source for seal font coverage.
 Publish the font credits and licences together.

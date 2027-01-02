@@ -32,6 +32,7 @@ import {
   languages,
   modeNames,
   type Kanji,
+  type Language,
   type Mode,
   type Review,
   type Settings,
@@ -117,6 +118,23 @@ function Library({ kanji, settings }: { kanji: Kanji[]; settings: Settings }) {
     </>
   );
 }
+function LanguageControl({ settings, change }: { settings: Settings; change: (s: Settings) => void }) {
+  return (
+    <label>
+      Language for meanings
+      <select
+        value={settings.language}
+        onChange={(e) => change({ ...settings, language: e.target.value as Language })}
+      >
+        {Object.entries(languages).map(([code, name]) => (
+          <option key={code} value={code}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
 function Preferences({ kanji, settings, change }: {
   kanji: Kanji[];
   settings: Settings;
@@ -136,7 +154,7 @@ function Preferences({ kanji, settings, change }: {
       </label>
     );
   }
-  function field(key: 'language' | 'recognition' | 'reading' | 'prompt', label: string, options: ReactNode) {
+  function field(key: 'recognition' | 'reading' | 'prompt', label: string, options: ReactNode) {
     return (
       <label>
         {label}
@@ -158,15 +176,7 @@ function Preferences({ kanji, settings, change }: {
       </header>
       <section className="panel preferences">
         <h2>Practice preferences</h2>
-        {field(
-          'language',
-          'Language for meanings',
-          Object.entries(languages).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))
-        )}
+        <LanguageControl settings={settings} change={change} />
         {covered < kanji.length && (
           <p className="meta">{languages[settings.language]} meanings cover {covered.toLocaleString()} of {kanji.length.toLocaleString()} study kanji. The rest use English.</p>
         )}
@@ -501,7 +511,10 @@ function App() {
                 <span>{navigation.find((n) => n.path === activePath)?.label || 'Page'}</span>
               </div>
               {ready && kanji.length > 0 && workspaceLinks.some((n) => n.path === activePath) && (
-                <KanjiStyleControl />
+                <div className="workspace-controls">
+                  <LanguageControl settings={settings} change={change} />
+                  <KanjiStyleControl />
+                </div>
               )}
             </div>
             {warning && (

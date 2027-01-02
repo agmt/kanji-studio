@@ -669,10 +669,14 @@ select {
 .writing-action {
   width: min(14rem, 100%);
 }
-.kanji-style-control {
+.workspace-controls,
+.workspace-controls label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 8px 16px;
+}
+.workspace-controls label {
   gap: 6px 10px;
   font-size: 0.875rem;
 }
