@@ -666,8 +666,33 @@ select {
 .component-entry .readings {
   margin: 8px 0 14px;
 }
+.writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
 .writing-action {
   width: min(14rem, 100%);
+}
+/* The dash starts just before the path, so its round end leaves no dot there. */
+@keyframes draw-stroke {
+  from {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 0;
+  }
+}
+.stroke-drawn {
+  animation: draw-stroke linear backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stroke-drawn {
+    animation: none;
+  }
 }
 .workspace-controls,
 .workspace-controls label {

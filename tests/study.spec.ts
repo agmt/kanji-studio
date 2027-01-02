@@ -738,6 +738,44 @@ test('finishing 火 keeps the mobile pad and action in place and opens the entry
   expect((await exportFile(page)).reviews).toHaveLength(1);
 });
 
+test('Show next stroke and Show answer draw the strokes in order, and a shown answer counts as a miss', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => { Math.random = () => 0.999999; });
+  const animations = () => page.locator('.pad g path').evaluateAll((paths) => paths.map((path) => {
+    const { animationName, animationDelay, animationDuration } = getComputedStyle(path);
+    return animationName === 'none' ? null : [animationDelay, animationDuration];
+  }));
+  const answer = page.getByRole('button', { name: 'Show answer' });
+  const strokes = page.locator('.pad path[stroke="#344258"]');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await page.goto('/#/practice/writing');
+  await drawStroke(page);
+  await expect(strokes).toHaveCount(1);
+  await page.getByRole('button', { name: 'Show next stroke' }).click();
+  await expect(page.locator('.pad path[stroke="#aebac5"]')).toHaveCount(1);
+  expect(await animations()).toEqual([null, ['0s', '0.6s'], null]);
+  await answer.click();
+  await expect(strokes).toHaveCount(3);
+  expect(await animations()).toEqual([null, ['0s', '0.15s'], ['0.15s', '0.15s']]);
+  await expect(page.getByRole('status')).toHaveText('Review this card');
+  await expect(page.locator('.writing-pad .meta')).toHaveText('3 strokes');
+  await expect(answer).toHaveCount(0);
+  await expect(page.getByText(/Writing knowledge for 山/)).toContainText('0%');
+  await next.click();
+  await expect(page.getByText('Card 2 / 10')).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await answer.click();
+  await expect(next).toBeVisible();
+  expect(new Set(await animations())).toEqual(new Set([null]));
+  const { reviews } = await exportFile(page);
+  expect(reviews).toHaveLength(2);
+  for (const review of reviews) {
+    expect(review).toMatchObject({ mode: 'writing', correct: false });
+    expect(review).not.toHaveProperty('drawingQuality');
+  }
+});
+
 test('kanji script switches real glyphs while browsing, practising and reviewing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {

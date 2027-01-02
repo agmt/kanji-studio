@@ -61,6 +61,10 @@ For older reviews without a drawing score, a correct first try counts as 100%.
 A missed first try counts as 0%.
 
 After a missed stroke, the pad tells you what to try again.
+**Show next stroke** draws the next stroke in grey, so that you see its direction.
+**Show answer** quickly draws the rest of the kanji in the correct order and ends the card.
+The app saves that card as **Needs practice**, and it counts as 0%.
+If your system asks for reduced motion, the strokes appear without the animation.
 The finished drawing stays on the pad.
 Select **Next** or **Finish session** to continue.
 

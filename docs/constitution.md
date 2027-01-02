@@ -51,6 +51,8 @@ Request external fonts only when the learner chooses a non-standard script.
 ## Review and reference
 
 Name the preferences page **Settings**.
+In **Writing**, **Show next stroke** draws the next stroke with an animation.
+**Show answer** draws the remaining strokes very quickly in the correct order and ends the card (the owner chose the name and “The card ends”).
 After the last correct stroke, **Writing** keeps the prompt and completed drawing in place.
 The learner selects **Next** or **Finish session** on the writing pad.
 

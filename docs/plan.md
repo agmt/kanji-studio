@@ -117,7 +117,7 @@ The clue gives the meaning, the readings or both.
 The app checks each stroke when the pen lifts.
 It redraws a correct stroke in the model shape and explains what to correct after a mistake.
 
-**Show next stroke** reveals the next stroke on request.
+**Show next stroke** draws the next stroke on request, and **Show answer** draws the rest of the kanji.
 In **Settings**, the learner can set separate minimum percentages for placement and shape.
 The [writing score](practice.md#stroke-scores) includes retries.
 The proposed scheduler in section 5.4 would also use the number of mistakes.
