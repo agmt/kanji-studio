@@ -1136,7 +1136,6 @@ test('every dropdown shows a down arrow', async ({ page }) => {
     const images = await page.locator('select').evaluateAll((selects) =>
       selects.map((select) => getComputedStyle(select).backgroundImage.slice(0, 24)));
     expect(images.length).toBeGreaterThan(0);
-    // ToDo: expected: 'url("data:image/svg+xml,'
-    expect(new Set(images)).toEqual(new Set(['none']));
+    expect(new Set(images)).toEqual(new Set(['url("data:image/svg+xml,']));
   }
 });
